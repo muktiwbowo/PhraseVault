@@ -22,38 +22,26 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.svault.phrasevault.data.Phrase
-import com.svault.phrasevault.data.PhraseCategory
 import com.svault.phrasevault.ui.components.PhraseCard
 import com.svault.phrasevault.ui.theme.border
 import com.svault.phrasevault.ui.theme.paper
+import com.svault.phrasevault.ui.viewmodel.PhraseViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    phrases: List<Phrase> = emptyList(),
     onAddPhrase: () -> Unit = {},
     onPhraseClick: (Int) -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: PhraseViewModel = koinViewModel()
 ) {
-
-    var searchQuery by remember { mutableStateOf("") }
-
-    val filteredPhrases = remember(searchQuery, phrases) {
-        if (searchQuery.isEmpty()) {
-            phrases
-        } else {
-            phrases.filter { phrase ->
-                phrase.quote.contains(searchQuery, ignoreCase = true)
-            }
-        }
-    }
+    val phrases by viewModel.phrases.collectAsState()
+    val searchQuery by viewModel.searchQuery.collectAsState()
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -107,7 +95,7 @@ fun HomeScreen(
             item {
                 OutlinedTextField(
                     value = searchQuery,
-                    onValueChange = { searchQuery = it },
+                    onValueChange = { viewModel.updateSearchQuery(it) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -127,7 +115,7 @@ fun HomeScreen(
                 )
             }
 
-            items(filteredPhrases) { phrase ->
+            items(phrases) { phrase ->
                 PhraseCard(
                     phrase = phrase,
                     onClick = { onPhraseClick(phrase.id) }
