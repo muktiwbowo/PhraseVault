@@ -11,7 +11,8 @@ data class PhraseEntity(
     val id: Int = 0,
     val quote: String,
     val category: String,
-    val dateAdded: String
+    val dateAdded: String,
+    val imagePath: String? = null
 )
 
 fun PhraseEntity.toPhrase(): Phrase {
@@ -24,7 +25,8 @@ fun PhraseEntity.toPhrase(): Phrase {
             "FUNNY" -> PhraseCategory.FUNNY
             else -> PhraseCategory.INSPIRATIONAL
         },
-        dateAdded = dateAdded
+        dateAdded = dateAdded,
+        imagePath = imagePath
     )
 }
 
@@ -33,6 +35,7 @@ fun Phrase.toEntity(): PhraseEntity {
         id = id,
         quote = quote,
         category = category.name,
-        dateAdded = dateAdded
+        dateAdded = dateAdded,
+        imagePath = imagePath
     )
 }

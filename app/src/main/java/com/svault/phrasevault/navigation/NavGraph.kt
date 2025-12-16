@@ -49,8 +49,8 @@ fun NavGraph(
                 onCancel = {
                     navController.popBackStack()
                 },
-                onSave = { text: String, category: PhraseCategory ->
-                    viewModel.addPhrase(text, category)
+                onSave = { text: String, category: PhraseCategory, imagePath: String? ->
+                    viewModel.addPhrase(text, category, imagePath)
                     navController.popBackStack()
                 }
             )

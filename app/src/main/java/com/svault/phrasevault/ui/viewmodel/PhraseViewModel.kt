@@ -55,7 +55,7 @@ class PhraseViewModel(
         return allPhrases.value.find { it.id == id }
     }
 
-    fun addPhrase(quote: String, category: PhraseCategory) {
+    fun addPhrase(quote: String, category: PhraseCategory, imagePath: String? = null) {
         viewModelScope.launch {
             val dateFormat = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
             val currentDate = dateFormat.format(Date())
@@ -64,7 +64,8 @@ class PhraseViewModel(
                 id = 0,
                 quote = quote,
                 category = category,
-                dateAdded = currentDate
+                dateAdded = currentDate,
+                imagePath = imagePath
             )
             repository.insertPhrase(phrase)
         }

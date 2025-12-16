@@ -15,7 +15,9 @@ val appModule = module {
             androidContext(),
             AppDatabase::class.java,
             "phrase_vault_database"
-        ).build()
+        )
+            .fallbackToDestructiveMigration()
+            .build()
     }
 
     // DAO

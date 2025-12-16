@@ -10,5 +10,6 @@ data class Phrase(
     val id: Int,
     val quote: String,
     val category: PhraseCategory,
-    val dateAdded: String
+    val dateAdded: String,
+    val imagePath: String? = null
 )

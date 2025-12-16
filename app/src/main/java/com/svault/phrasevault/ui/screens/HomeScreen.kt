@@ -35,9 +35,9 @@ import org.koin.androidx.compose.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
+    modifier: Modifier = Modifier,
     onAddPhrase: () -> Unit = {},
     onPhraseClick: (Int) -> Unit = {},
-    modifier: Modifier = Modifier,
     viewModel: PhraseViewModel = koinViewModel()
 ) {
     val phrases by viewModel.phrases.collectAsState()
