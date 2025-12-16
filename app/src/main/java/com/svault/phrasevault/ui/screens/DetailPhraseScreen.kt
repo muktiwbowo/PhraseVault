@@ -37,6 +37,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.svault.phrasevault.data.Phrase
+import com.svault.phrasevault.data.PhraseCategory
 import com.svault.phrasevault.ui.components.InfoCard
 import com.svault.phrasevault.ui.theme.PhraseVaultTheme
 import com.svault.phrasevault.ui.theme.accent
@@ -45,6 +47,7 @@ import com.svault.phrasevault.ui.theme.paper
 
 @Composable
 fun DetailPhraseScreen(
+    phrase: Phrase,
     onBack: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -163,7 +166,7 @@ fun DetailPhraseScreen(
             )
 
             Text(
-                text = "\"The best time to plant a tree was 20 years ago. The second best time is now.\"",
+                text = "\"${phrase.quote}\"",
                 modifier = Modifier.padding(16.dp),
                 fontSize = 18.sp,
                 fontStyle = FontStyle.Italic,
@@ -182,13 +185,17 @@ fun DetailPhraseScreen(
 
             InfoCard(
                 title = "CATEGORY",
-                value = "Inspirational",
+                value = when (phrase.category) {
+                    PhraseCategory.INSPIRATIONAL -> "INSPIRATIONAL"
+                    PhraseCategory.PROFOUND -> "PROFOUND"
+                    PhraseCategory.FUNNY -> "FUNNY"
+                },
                 modifier = Modifier.weight(1f)
             )
 
             InfoCard(
                 title = "DATE ADDED",
-                value = "Dec 10, 2024",
+                value = phrase.dateAdded,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -199,6 +206,15 @@ fun DetailPhraseScreen(
 @Composable
 fun DetailPhraseScreenPreview() {
     PhraseVaultTheme {
-        DetailPhraseScreen(onBack = {}, onDelete = {})
+        DetailPhraseScreen(
+            phrase = Phrase(
+                id = 1,
+                quote = "Carpe Diem Seize the day",
+                category = PhraseCategory.INSPIRATIONAL,
+                dateAdded = "Dec 16, 2025"
+            ),
+            onBack = {},
+            onDelete = {}
+        )
     }
 }

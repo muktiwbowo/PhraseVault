@@ -37,28 +37,19 @@ import com.svault.phrasevault.ui.theme.paper
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
+    phrases: List<Phrase> = emptyList(),
+    onAddPhrase: () -> Unit = {},
+    onPhraseClick: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val samplePhrases = remember {
-        listOf(
-            Phrase(1, "Carpe Diem Seize the day", PhraseCategory.INSPIRATIONAL, "Dec 16, 2025"),
-            Phrase(2, "Veni, Vidi, Vici I came, I saw, I conquered", PhraseCategory.INSPIRATIONAL, "Dec 15, 2025"),
-            Phrase(3, "Cogito, ergo sum I think, therefore I am", PhraseCategory.PROFOUND, "Dec 14, 2025"),
-            Phrase(4, "Memento Mori Remember you must die", PhraseCategory.PROFOUND, "Dec 13, 2025"),
-            Phrase(5, "In vino veritas In wine, there is truth", PhraseCategory.FUNNY, "Dec 12, 2025"),
-            Phrase(6, "Ad astra per aspera To the stars through difficulties", PhraseCategory.INSPIRATIONAL, "Dec 11, 2025"),
-            Phrase(7, "Dum spiro spero While I breathe, I hope", PhraseCategory.INSPIRATIONAL, "Dec 10, 2025"),
-            Phrase(8, "Fortuna audaces iuvat Fortune favors the bold", PhraseCategory.INSPIRATIONAL, "Dec 9, 2025")
-        )
-    }
 
     var searchQuery by remember { mutableStateOf("") }
 
-    val filteredPhrases = remember(searchQuery) {
+    val filteredPhrases = remember(searchQuery, phrases) {
         if (searchQuery.isEmpty()) {
-            samplePhrases
+            phrases
         } else {
-            samplePhrases.filter { phrase ->
+            phrases.filter { phrase ->
                 phrase.quote.contains(searchQuery, ignoreCase = true)
             }
         }
@@ -68,7 +59,7 @@ fun HomeScreen(
         modifier = modifier.fillMaxSize(),
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { /* TODO: Add new phrase */ },
+                onClick = onAddPhrase,
                 containerColor = MaterialTheme.colorScheme.secondary,
                 contentColor = MaterialTheme.colorScheme.onSecondary,
                 shape = CircleShape
@@ -139,7 +130,7 @@ fun HomeScreen(
             items(filteredPhrases) { phrase ->
                 PhraseCard(
                     phrase = phrase,
-                    onClick = { /* TODO: Open phrase details */ }
+                    onClick = { onPhraseClick(phrase.id) }
                 )
             }
         }

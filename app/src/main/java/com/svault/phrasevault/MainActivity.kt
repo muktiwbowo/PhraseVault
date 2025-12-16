@@ -4,7 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.svault.phrasevault.ui.screens.HomeScreen
+import androidx.navigation.compose.rememberNavController
+import com.svault.phrasevault.navigation.NavGraph
 import com.svault.phrasevault.ui.theme.PhraseVaultTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +14,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PhraseVaultTheme {
-                HomeScreen()
+                val navController = rememberNavController()
+                NavGraph(navController = navController)
             }
         }
     }
