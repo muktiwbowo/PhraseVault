@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.svault.phrasevault.data.Phrase
 import com.svault.phrasevault.data.PhraseCategory
 import com.svault.phrasevault.data.repository.PhraseRepository
+import com.svault.phrasevault.utils.ImageStorage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -73,6 +74,15 @@ class PhraseViewModel(
 
     fun deletePhrase(id: Int) {
         viewModelScope.launch {
+            // Get the phrase first to check if it has an image
+            val phrase = repository.getPhraseById(id)
+
+            // Delete the image file if it exists
+            phrase?.imagePath?.let { imagePath ->
+                ImageStorage.deleteImage(imagePath)
+            }
+
+            // Delete the phrase from database
             repository.deletePhraseById(id)
         }
     }

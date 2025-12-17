@@ -1,6 +1,8 @@
 package com.svault.phrasevault.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -65,7 +67,8 @@ fun NavGraph(
             )
         ) { backStackEntry ->
             val phraseId = backStackEntry.arguments?.getInt("phraseId") ?: return@composable
-            val phrase = viewModel.getPhraseById(phraseId) ?: return@composable
+            val phrases by viewModel.phrases.collectAsState()
+            val phrase = phrases.find { it.id == phraseId } ?: return@composable
 
             DetailPhraseScreen(
                 phrase = phrase,

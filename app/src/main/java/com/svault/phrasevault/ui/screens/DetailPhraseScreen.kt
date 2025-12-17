@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -32,11 +33,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.svault.phrasevault.data.Phrase
 import com.svault.phrasevault.data.PhraseCategory
 import com.svault.phrasevault.ui.components.InfoCard
@@ -44,6 +47,7 @@ import com.svault.phrasevault.ui.theme.PhraseVaultTheme
 import com.svault.phrasevault.ui.theme.accent
 import com.svault.phrasevault.ui.theme.border
 import com.svault.phrasevault.ui.theme.paper
+import java.io.File
 
 @Composable
 fun DetailPhraseScreen(
@@ -55,13 +59,14 @@ fun DetailPhraseScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFF6F1EB))
+            .statusBarsPadding()
     ) {
 
         // Top Bar
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 24.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -113,37 +118,56 @@ fun DetailPhraseScreen(
                 ),
             contentAlignment = Alignment.Center
         ) {
-
-            Icon(
-                imageVector = Icons.Outlined.Face,
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(48.dp)
-            )
-
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(12.dp)
-                    .background(
-                        Color.Black.copy(alpha = 0.7f),
-                        RoundedCornerShape(8.dp)
-                    )
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            // Display image if available, otherwise show placeholder icon
+            if (phrase.imagePath != null && File(phrase.imagePath).exists()) {
+                AsyncImage(
+                    model = File(phrase.imagePath),
+                    contentDescription = "Phrase source image",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+            } else {
                 Icon(
-                    imageVector = Icons.Default.Face,
+                    imageVector = Icons.Outlined.Face,
                     contentDescription = null,
                     tint = Color.White,
-                    modifier = Modifier.size(14.dp)
+                    modifier = Modifier.size(48.dp)
                 )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = "Original Source Photo",
-                    color = Color.White,
-                    fontSize = 12.sp
-                )
+            }
+
+            // Show file name label if image exists
+            if (phrase.imagePath != null && File(phrase.imagePath).exists()) {
+                val fileName = File(phrase.imagePath).name
+                val displayName = if (fileName.length > 24) {
+                    fileName.take(24)
+                } else {
+                    fileName
+                }
+
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(12.dp)
+                        .background(
+                            Color.Black.copy(alpha = 0.7f),
+                            RoundedCornerShape(8.dp)
+                        )
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Face,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = displayName,
+                        color = Color.White,
+                        fontSize = 12.sp
+                    )
+                }
             }
         }
 
